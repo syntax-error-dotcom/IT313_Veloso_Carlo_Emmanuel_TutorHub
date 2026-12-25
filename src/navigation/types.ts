@@ -1,4 +1,4 @@
 export type RootStackParamList = {
-    Sessions: undefined;
+    Tabs: undefined;
     SessionDetails: { sessionId: number };
 };
