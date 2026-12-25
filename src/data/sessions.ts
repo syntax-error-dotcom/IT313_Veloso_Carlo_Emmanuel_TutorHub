@@ -1,22 +1,22 @@
-import type { TutorSession } from './types/tutoring';
+import type { TutorSession } from '../types/tutoring';
 
 export const sessions: TutorSession[] = [
-    {
-        id: 1,
-        subject: 'Data Structures',
-        tutor: 'Ana Cruz, BSIT 4',
-        category: 'Programming',
-        descriptions: 'Learn the fundamentals of data structures, including arrays, linked lists, stacks, queues, trees, and graphs. This session will cover the implementation and application of these structures in programming.',
-        day: 'Mon',
-        start_time: '15:00',
-        end_time: '16:30',
-        room: 'ICT Building, Lab 2',
-        lat: 0.4542,
-        lng: 124.6319,
-        seats: 5,
-        color: '#2563e8'
-    },
-    {
+  {
+    id: 1,
+    subject: 'Data Structures',
+    tutor: 'Ana Cruz, BSIT 4',
+    category: 'Programming',
+    description: 'Linked lists, stacks, queues, and trees, with worked exercises.',
+    day: 'Mon',
+    start_time: '15:00',
+    end_time: '16:30',
+    room: 'ICT Building, Lab 2',
+    lat: 8.4542,
+    lng: 124.6319,
+    seats: 5,
+    color: '#2563EB',
+  },
+  {
     id: 2,
     subject: 'Calculus 1',
     tutor: 'Miguel Santos, BSCE 3',
@@ -122,4 +122,3 @@ export const sessions: TutorSession[] = [
     color: '#DC2626',
   },
 ];
-
