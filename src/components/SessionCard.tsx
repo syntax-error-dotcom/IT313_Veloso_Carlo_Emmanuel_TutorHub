@@ -31,6 +31,7 @@ export function SessionCard({ session, booked, onPress }: Props) {
   );
 }
 
+//stylesheets
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',

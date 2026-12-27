@@ -1,20 +1,24 @@
-import { useState } from 'react';
 import { Button, FlatList, ScrollView, Text, TextInput, View } from 'react-native';
-import { SessionCard } from '../components/SessionCard';
-import { filterSessions } from '../utils/filterSessions';
-import type { Category } from '../types/tutoring';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../navigation/types';
+import { SessionCard } from '@/components/SessionCard';
 import { useSessions } from '@/hooks/useSessions';
-
+import { useFilterStore } from '@/store/useFilterStore';
+import { filterSessions } from '@/utils/filterSessions';
+import type { RootStackParamList } from '@/navigation/types';
 
 const options = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'] as const;
 
 export function SessionsScreen() {
   const sessions = useSessions();
+  const query = useFilterStore((s) => s.query);
+  const category = useFilterStore((s) => s.category);
+  const setQuery = useFilterStore((s) => s.setQuery);
+  const setCategory = useFilterStore((s) => s.setCategory);
+  const clear = useFilterStore((s) => s.clear);
   const visible = filterSessions(sessions, query, category);
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
     <View style={{ flex: 1 }}>
       <TextInput
@@ -27,15 +31,19 @@ export function SessionsScreen() {
         <ScrollView horizontal>
           {options.map((o) => (
             <Button key={o} title={o} onPress={() => setCategory(o)} color={o === category ? '#1E1B5E' : '#999'} />
-            
           ))}
         </ScrollView>
       </View>
+      <Button title="Clear" onPress={clear} />
       <FlatList
         data={visible}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
-          <SessionCard session={item} booked={false} onPress={() => navigation.navigate('SessionDetails', { sessionId: item.id })} />
+          <SessionCard
+            session={item}
+            booked={false}
+            onPress={() => navigation.navigate('SessionDetails', { sessionId: item.id })}
+          />
         )}
         ListHeaderComponent={<Text style={{ margin: 8 }}>{visible.length} sessions</Text>}
         ListEmptyComponent={<Text style={{ margin: 8 }}>No sessions match your search.</Text>}

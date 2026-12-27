@@ -5,7 +5,7 @@ export type RootStackParamList = {
 };
 
 export type TabParamList = {
-    Sessions: undefined;
-    'My Booking': undefined;
-    Profile: undefined
-}
+  Sessions: undefined;
+  'My Bookings': undefined;
+  Profile: undefined;
+};
