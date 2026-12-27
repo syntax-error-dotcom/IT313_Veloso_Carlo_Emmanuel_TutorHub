@@ -1,12 +1,18 @@
-import { Text, View } from 'react-native';
+import { Button, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { sessions } from '../data/sessions';
 import type { RootStackParamList } from '../navigation/types';
+import { useLayoutEffect } from 'react';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SessionDetails'>;
 
-export function SessionDetailsScreen({ route }: Props) {
+export function SessionDetailsScreen({ route, navigation }: Props) {
   const session = sessions.find((s) => s.id === route.params.sessionId);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: session?.subject});
+  }, [navigation, session])
+
 
   if (!session) return <Text>Session not found.</Text>;
 
@@ -17,6 +23,7 @@ export function SessionDetailsScreen({ route }: Props) {
       <Text>{session.day} {session.start_time} - {session.end_time}</Text>
       <Text>{session.room}</Text>
       <Text>{session.description}</Text>
+      <Button title="Book this session" onPress={() => navigation.navigate('BookSession', { sessionId: session.id })} />
     </View>
   );
 }
