@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { Button, FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 import { SessionCard } from '../components/SessionCard';
-import { sessions } from '../data/sessions';
 import { filterSessions } from '../utils/filterSessions';
 import type { Category } from '../types/tutoring';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
+import { useSessions } from '@/hooks/useSessions';
+
 
 const options = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'] as const;
 
 export function SessionsScreen() {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Category | 'All'>('All');
+  const sessions = useSessions();
   const visible = filterSessions(sessions, query, category);
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (

@@ -3,9 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { SessionsScreen } from '../screens/SessionsScreen';
 import { MyBookingsScreen } from '../screens/MyBookingsScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
-import type { TabParamList } from './types';
+import type { TabParamList } from '@/navigation/types';
 
-const Tab = createBottomTabNavigator<TabParamList>;
+const Tab = createBottomTabNavigator<TabParamList>();
 const NAVY = '#1E1B5E';
 
 export function AppTabs() {
