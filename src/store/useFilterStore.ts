@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { Category } from '@/types/tutoring';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 type FilterState = {
     query : string;
@@ -10,11 +12,16 @@ type FilterState = {
 
 }
 
-export const useFilterStore = create<FilterState>()((set) => ({
+export const useFilterStore = create<FilterState>()(
+    persist(
+    (set) => ({
     query: '',
     category: 'All',
     setQuery: (query) => set({query}),
     setCategory: (category) => set({category}),
     clear: () => set({query: '', category: 'All'}),
 
-}));
+    }), { name: 'tutorhub:filter:v1', storage: createJSONStorage(() => AsyncStorage) },
+    ),
+    
+);
