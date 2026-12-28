@@ -9,3 +9,8 @@ export type TabParamList = {
   'My Bookings': undefined;
   Profile: undefined;
 };
+
+export type AuthStackParamList = {
+  Login: undefined; 
+  Register: undefined
+};
