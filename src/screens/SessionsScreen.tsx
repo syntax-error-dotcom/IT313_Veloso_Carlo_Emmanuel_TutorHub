@@ -6,11 +6,14 @@ import { useSessions } from '@/hooks/useSessions';
 import { useFilterStore } from '@/store/useFilterStore';
 import { filterSessions } from '@/utils/filterSessions';
 import type { RootStackParamList } from '@/navigation/types';
+import { StatusView } from '@/components/StatusView';
 
 const options = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'] as const;
 
 export function SessionsScreen() {
-  const sessions = useSessions();
+  const { data, isPending, isError, refetch, isRefetching } = useSessions();
+  const sessions = data ?? [];
+
   const query = useFilterStore((s) => s.query);
   const category = useFilterStore((s) => s.category);
   const setQuery = useFilterStore((s) => s.setQuery);
@@ -18,6 +21,9 @@ export function SessionsScreen() {
   const clear = useFilterStore((s) => s.clear);
   const visible = filterSessions(sessions, query, category);
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  if (isPending) return <StatusView loading />;
+  if (isError && !data) return <StatusView message="Couldn't load sessions." onRetry={() => refetch()} />;
 
   return (
     <View style={{ flex: 1 }}>
@@ -45,6 +51,8 @@ export function SessionsScreen() {
             onPress={() => navigation.navigate('SessionDetails', { sessionId: item.id })}
           />
         )}
+        refreshing={isRefetching}
+        onRefresh={() => refetch()}
         ListHeaderComponent={<Text style={{ margin: 8 }}>{visible.length} sessions</Text>}
         ListEmptyComponent={<Text style={{ margin: 8 }}>No sessions match your search.</Text>}
       />
