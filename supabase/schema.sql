@@ -42,3 +42,8 @@ values
   ('Accounting Basics', 'Paolo Tan, BSBA 3', 'Business', 'Fri', '09:00', '10:30', 'Business Hall, Room 3', 8.4531, 124.6330, 6, '#CA8A04', 'Debits, credits, and the accounting cycle with sample entries.'),
   ('Discrete Math', 'Nina Flores, BSCS 4', 'Math', 'Fri', '14:00', '15:30', 'Science Hall, Room 201', 8.4549, 124.6325, 5, '#DB2777', 'Logic, sets, and proofs with step-by-step solutions.'),
   ('Database Systems', 'Ivan Garcia, BSIT 4', 'Programming', 'Sat', '08:00', '10:00', 'ICT Building, Lab 3', 8.4542, 124.6319, 7, '#DC2626', 'ER diagrams, normalization, and SQL queries for your project.');
+
+
+/* added! MAKE SURE TO ADD THIS TO ALLOW USERS TO SEE THE SESSIONS  */
+  grant select on public.sessions to anon, authenticated;
+grant select, insert, update, delete on public.bookings to authenticated;
