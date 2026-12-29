@@ -22,9 +22,10 @@ export function RegisterScreen() {
     setBusy(true);
     try {
       await signUp(email.trim(), password);
-    } catch {
-      setError("Couldn't create the account.");
-      setBusy(false);
+    } catch (e) {
+      console.log('REGISTER ERROR:', e);
+  setError("Couldn't create the account. wait for it ");
+  setBusy(false);
     }
   }
 
