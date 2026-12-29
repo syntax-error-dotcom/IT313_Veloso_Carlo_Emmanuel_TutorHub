@@ -16,3 +16,9 @@ export type TutorSession = {
   seats: number;
   color: string;
 };
+
+
+export type Booking = {
+  id: number; user_id: string; session_id: number; student_id: string;
+  topic: string; checked_in: boolean; created_at: string;
+}
