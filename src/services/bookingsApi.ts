@@ -18,3 +18,8 @@ export async function deleteBooking(id : number) {
     if (error) throw error;
 
 }
+
+export async function checkIn(id: number) {
+    const { error } = await supabase.from('bookings').update({checked_in: true}).eq('id', id);
+    if (error) throw error;
+}

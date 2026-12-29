@@ -1,4 +1,4 @@
-import { addBooking, deleteBooking, getBookings } from "@/services/bookingsApi";
+import { addBooking, deleteBooking, getBookings, checkIn } from "@/services/bookingsApi";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useBookings() {
@@ -14,4 +14,9 @@ export function useCancelBooking() {
     const client = useQueryClient();
     return useMutation({ mutationFn: deleteBooking, onSuccess: () => client.invalidateQueries({ queryKey: ['bookings'] })})
 
+}
+
+export function useCheckIn() {
+    const client = useQueryClient();
+    return useMutation({ mutationFn: checkIn, onSuccess: () => client.invalidateQueries({ queryKey: ['bookings']})})
 }
